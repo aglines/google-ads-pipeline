@@ -65,26 +65,6 @@ TABLE_CONFIGS = {
         "partition_field": None,
         "clustering_fields": ["keyword"],
     },
-    "weather_daily": {
-        "partition_field": "date",
-        "clustering_fields": ["city", "state"],
-    },
-    "weather_summary": {
-        "partition_field": None,
-        "clustering_fields": ["city", "month"],
-    },
-    "finance_stocks": {
-        "partition_field": "date",
-        "clustering_fields": ["symbol"],
-    },
-    "finance_summary": {
-        "partition_field": None,
-        "clustering_fields": ["symbol", "month"],
-    },
-    "finance_indicators": {
-        "partition_field": "date",
-        "clustering_fields": ["indicator_id"],
-    },
 }
 
 

@@ -285,16 +285,10 @@ class TestPhase2ExtractionScripts:
         config = project_root / "scripts" / "config.py"
         assert config.exists(), "scripts/config.py not found"
 
-    def test_additional_extractors_exist(self, project_root: Path):
-        """All additional extraction scripts should exist."""
-        extractors = ["extract_trends.py", "extract_weather.py", "extract_finance.py"]
-        missing = []
-        for script_name in extractors:
-            script = project_root / "scripts" / script_name
-            if not script.exists():
-                missing.append(script_name)
-
-        assert not missing, f"Missing extraction scripts: {missing}"
+    def test_trends_extractor_exists(self, project_root: Path):
+        """extract_trends.py should exist."""
+        script = project_root / "scripts" / "extract_trends.py"
+        assert script.exists(), "scripts/extract_trends.py not found"
 
     def test_utils_exists(self, project_root: Path):
         """scripts/utils.py should exist."""
@@ -873,15 +867,10 @@ class TestPhase7DataAccess:
 class TestPhase8Documentation:
     """Verify documentation exists."""
 
-    def test_setup_md_exists(self, project_root: Path):
-        """docs/setup.md should exist."""
-        setup_md = project_root / "docs" / "setup.md"
-        assert setup_md.exists(), "docs/setup.md not found"
-
-    def test_architecture_exists(self, project_root: Path):
-        """Architecture documentation should exist."""
-        arch_md = project_root / "docs" / "architecture.md"
-        assert arch_md.exists(), "docs/architecture.md not found"
+    def test_guide_exists(self, project_root: Path):
+        """docs/GUIDE.md should exist."""
+        guide = project_root / "docs" / "GUIDE.md"
+        assert guide.exists(), "docs/GUIDE.md not found"
 
 
 class TestPhase8Readme:
@@ -969,22 +958,8 @@ class TestPhase9Monitoring:
 
     def test_monitoring_documented(self, project_root: Path):
         """Monitoring setup should be documented."""
-        monitoring_doc = project_root / "docs" / "monitoring.md"
-        setup_md = project_root / "docs" / "setup.md"
-        readme = project_root / "README.md"
-
-        has_monitoring_docs = monitoring_doc.exists()
-
-        if not has_monitoring_docs:
-            for doc in [setup_md, readme]:
-                if doc.exists():
-                    content = doc.read_text().lower()
-                    if "monitoring" in content or "airflow ui" in content:
-                        has_monitoring_docs = True
-                        break
-
-        if not has_monitoring_docs:
-            pytest.skip("Monitoring documentation not found (optional)")
+        guide = (project_root / "docs" / "GUIDE.md").read_text().lower()
+        assert "## monitoring" in guide, "docs/GUIDE.md missing monitoring section"
 
 
 class TestPhase9Performance:
@@ -992,11 +967,8 @@ class TestPhase9Performance:
 
     def test_optimization_documented(self, project_root: Path):
         """Performance optimization should be documented."""
-        perf_doc = project_root / "docs" / "performance_optimization.md"
-        optimization_doc = project_root / "docs" / "optimization.md"
-
-        if not (perf_doc.exists() or optimization_doc.exists()):
-            pytest.skip("Performance optimization not documented (optional)")
+        guide = (project_root / "docs" / "GUIDE.md").read_text().lower()
+        assert "materialization" in guide, "docs/GUIDE.md missing optimization notes"
 
     def test_incremental_models_exist(self, project_root: Path):
         """dbt incremental models should exist for large tables."""
@@ -1089,8 +1061,8 @@ class TestPhase10FinalDocs:
         """Key documentation files should exist."""
         required_docs = [
             "README.md",
-            "docs/PROJECT.md",
-            "docs/GCP-SETUP.md",
+            "docs/GUIDE.md",
+            "docs/Google_Ads_Bidding_Strategy.md",
             ".env.example",
         ]
 
@@ -1102,19 +1074,6 @@ class TestPhase10FinalDocs:
         assert not missing, f"Missing documentation: {missing}"
 
     def test_troubleshooting_exists(self, project_root: Path):
-        """Troubleshooting section should exist somewhere."""
-        readme = project_root / "README.md"
-        setup_md = project_root / "docs" / "setup.md"
-        troubleshooting = project_root / "docs" / "troubleshooting.md"
-
-        found = troubleshooting.exists()
-        if not found:
-            for doc in [readme, setup_md]:
-                if doc.exists():
-                    content = doc.read_text().lower()
-                    if "troubleshoot" in content or "common issues" in content:
-                        found = True
-                        break
-
-        if not found:
-            pytest.skip("Troubleshooting section not found (recommended)")
+        """Troubleshooting section should exist."""
+        guide = (project_root / "docs" / "GUIDE.md").read_text().lower()
+        assert "## troubleshooting" in guide, "docs/GUIDE.md missing troubleshooting"

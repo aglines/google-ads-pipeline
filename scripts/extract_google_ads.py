@@ -99,7 +99,7 @@ class GoogleAdsExtractor:
 
         logger.warning(
             "Real Google Ads API mode requires credentials. "
-            "See docs/real_api_integration.md for setup instructions."
+            "See docs/GUIDE.md for details."
         )
         self.client = None
         self.customer_id = os.getenv("GOOGLE_ADS_CUSTOMER_ID")

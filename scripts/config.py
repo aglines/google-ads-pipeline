@@ -100,17 +100,6 @@ class GoogleAdsConfig:
 
 
 @dataclass
-class ExternalAPIConfig:
-    """External API configuration (for real API mode)."""
-
-    openweather_api_key: str = field(
-        default_factory=lambda: os.getenv("OPENWEATHER_API_KEY", "")
-    )
-    # Google Trends uses unofficial API, no key needed
-    # Yahoo Finance typically doesn't require authentication
-
-
-@dataclass
 class ExtractionConfig:
     """Data extraction configuration."""
 
@@ -149,7 +138,6 @@ class PipelineConfig:
     gcp: GCPConfig = field(default_factory=GCPConfig)
     bigquery: BigQueryConfig = field(default_factory=BigQueryConfig)
     google_ads: GoogleAdsConfig = field(default_factory=GoogleAdsConfig)
-    external_apis: ExternalAPIConfig = field(default_factory=ExternalAPIConfig)
     extraction: ExtractionConfig = field(default_factory=ExtractionConfig)
 
     def validate(self) -> list[str]:
