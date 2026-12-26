@@ -1,0 +1,241 @@
+# Synthetic Data Generator Configuration
+# All values are synthetic. No client or real account data was used.
+
+general:
+  seed: 42                    # For reproducibility
+  date_range_days: 90
+  start_date: "2024-01-01"
+  output_dir: "data/synthetic"
+  encoding: "utf-8"           # UTF-8 for compatibility
+  delimiter: "\t"             # Tab-separated
+
+geography:
+  markets:
+    - Columbus
+    - Indianapolis
+    - Kansas City
+    - Minneapolis
+    - Milwaukee
+    - Omaha
+    - Louisville
+    - Richmond
+    - Raleigh
+    - Pittsburgh
+    - Cincinnati
+    - St. Louis
+    - Salt Lake City
+    - Boise
+    - Albuquerque
+
+campaigns:
+  types:
+    - NonBrand
+    - Brand
+    - Competitor
+  type_weights:
+    NonBrand: 0.7814
+    Brand: 0.07265
+    Competitor: 0.08592
+  # Remaining ~6% allocated proportionally
+
+ad_groups:
+  per_campaign: [3, 5]        # min, max
+  themes:
+    NonBrand:
+      - "Home Remodel"
+      - "Kitchen Remodel"
+      - "Home Additions"
+      - "Basement Finishing"
+      - "Whole Home Renovation"
+    Brand:
+      - "Brand Terms"
+      - "Company Name"
+      - "Brand + Service"
+    Competitor:
+      - "Competitor Names"
+      - "Competitor Brand + Service"
+      - "Competitor Alternatives"
+
+keywords:
+  per_ad_group: [19, 32]      # min, max
+  match_type_weights:
+    "Phrase match": 0.9072
+    "Exact match": 0.0812
+    "Broad match": 0.0116
+  status_weights:
+    Eligible: 0.8518
+    Limited: 0.09599
+    Paused: 0.05226
+  keyword_templates:
+    NonBrand:
+      - "{service} {city}"
+      - "{service} near me"
+      - "{service} cost"
+      - "{service} contractor"
+      - "{service} company"
+      - "best {service}"
+      - "affordable {service}"
+      - "{service} installation"
+      - "{service} professionals"
+      - "local {service}"
+    Brand:
+      - "acme home remodeling"
+      - "acme home remodeling {city}"
+      - "acme remodeling"
+      - "acme home remodeling reviews"
+      - "acme home remodeling cost"
+    Competitor:
+      - "sample home pros"
+      - "sample home pros vs acme home remodeling"
+      - "fictional builders"
+      - "placeholder renovations"
+  services:
+    - "home remodel"
+    - "home renovation"
+    - "kitchen remodel"
+    - "basement finishing"
+    - "home addition"
+    - "flooring installation"
+    - "interior renovation"
+    - "whole home remodel"
+
+search_terms:
+  per_keyword_ratio: [14, 26]  # min, max
+  close_variant_rate: 0.691     # Share that are close variants
+  added_excluded_weights:
+    None: 0.9003
+    Added: 0.07939
+    Excluded: 0.02027
+
+quality_scores:
+  distribution:
+    "--": 0.1499               # No data
+    1: 0.0337
+    2: 0.03617
+    3: 0.1133
+    4: 0.02548
+    5: 0.3204                  # Peak
+    6: 0.05689
+    7: 0.1362
+    8: 0.05665
+    9: 0.003011                  # Rare
+    10: 0.06439
+  exp_ctr_weights:
+    "Above average": 0.3231
+    "Average": 0.4409
+    "Below average": 0.188
+    "--": 0.04802
+  landing_page_weights:
+    "Above average": 0.3668
+    "Average": 0.4792
+    "Below average": 0.124
+    "--": 0.03001
+  ad_relevance_weights:
+    "Above average": 0.3354
+    "Average": 0.4649
+    "Below average": 0.1515
+    "--": 0.04827
+
+performance:
+  # Cost per click
+  cpc:
+    min: 5.325
+    max: 216.9
+    mean: 77.02
+    std: 31.91
+    distribution: "lognormal"
+
+  # Click-through rate
+  ctr:
+    min: 0.009943
+    max: 0.2565
+    mean: 0.1041
+    std: 0.04329
+
+  # Conversion rate (inferred)
+  conversion_rate:
+    min: 0.004909
+    max: 0.1563
+    mean: 0.04912
+    std: 0.02319
+
+  # Impressions per day per keyword
+  impressions:
+    min: 0
+    max: 494
+    mean: 52
+    std: 81
+
+  # Campaign type modifiers
+  type_modifiers:
+    NonBrand:
+      ctr_modifier: 0.8655
+      cpc_modifier: 1.06
+      conv_modifier: 0.8276
+    Brand:
+      ctr_modifier: 1.407
+      cpc_modifier: 0.5887
+      conv_modifier: 1.231
+    Competitor:
+      ctr_modifier: 0.7284
+      cpc_modifier: 1.352
+      conv_modifier: 0.5983
+
+  # Quality score correlations
+  qs_cpc_modifier:           # Higher QS = lower CPC
+    1: 1.482
+    2: 1.477
+    3: 1.422
+    4: 1.158
+    5: 0.993
+    6: 0.9554
+    7: 0.9328
+    8: 0.8189
+    9: 0.7323
+    10: 0.7258
+
+competitors:
+  # Invented names on the reserved .example domain, so none can be a real company
+  domains:
+    - "sample-home-pros.example"
+    - "fictional-builders.example"
+    - "placeholder-renovations.example"
+    - "demo-remodeling.example"
+    - "mock-home-services.example"
+    - "test-home-improvement.example"
+    - "generic-contractors.example"
+    - "imaginary-interiors.example"
+
+  # Impression share ranges
+  your_impression_share:
+    min: 0.5286
+    max: 0.7812
+  competitor_impression_share:
+    min: 0.04804
+    max: 0.2662
+
+seasonality:
+  # Monthly multipliers (Q3 = peak for home remodeling)
+  monthly:
+    1: 0.7923    # Jan
+    2: 0.8655    # Feb
+    3: 0.9401    # Mar
+    4: 1.03    # Apr
+    5: 1.076    # May
+    6: 1.081    # Jun
+    7: 1.191    # Jul (peak)
+    8: 1.184    # Aug
+    9: 1.028    # Sep
+    10: 0.9546   # Oct
+    11: 0.8259   # Nov
+    12: 0.7173   # Dec
+
+  # Day of week multipliers
+  day_of_week:
+    0: 1.174     # Monday
+    1: 1.123    # Tuesday
+    2: 1.244    # Wednesday
+    3: 1.061     # Thursday
+    4: 1.058     # Friday
+    5: 0.9    # Saturday
+    6: 0.6335    # Sunday
